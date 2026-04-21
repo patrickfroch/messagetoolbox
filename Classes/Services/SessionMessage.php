@@ -1,10 +1,12 @@
 <?php
 
 /**
- * @package     Messagetoolbox
  * @since       12.06.19 - 09:37
+ *
  * @author      Patrick Froch <info@easySolutionsIT.de>
+ *
  * @see         http://easySolutionsIT.de
+ *
  * @copyright   e@sy Solutions IT 2019
  * @license     LGPL-3.0-or-later
  */
@@ -20,6 +22,7 @@ class SessionMessage
 {
     /**
      * Key unter dem die Werte in der Session gespeichert werden.
+     *
      * @var string
      */
     protected string $sessionKey = 'esitsessionmessage';
@@ -27,6 +30,7 @@ class SessionMessage
 
     /**
      * Name des Ausgabetemplates
+     *
      * @var string
      */
     protected string $templateName = 'inc_message';
@@ -61,6 +65,7 @@ class SessionMessage
 
     /**
      * Fügt dem Array der Nachrichten eine neue hinzu.
+     *
      * @param string $msg
      */
     public function addMessage(string $msg): void
@@ -75,7 +80,8 @@ class SessionMessage
 
     /**
      * Gibt die Nachrichten aus der Session zurück.
-     * @return array|string[]
+     *
+     * @return mixed[]
      */
     public function getMessages(): array
     {
@@ -107,7 +113,9 @@ class SessionMessage
 
     /**
      * Erstellt die Ausgabe für die Nachrichten.
-     * @param  bool   $deleteMsg
+     *
+     * @param bool $deleteMsg
+     *
      * @return string
      */
     public function output($deleteMsg = true): string

@@ -1,10 +1,12 @@
 <?php
 
 /**
- * @package     Messagetoolbox
  * @since       19.04.2023 - 10:33
+ *
  * @author      Patrick Froch <info@easySolutionsIT.de>
+ *
  * @see         http://easySolutionsIT.de
+ *
  * @copyright   e@sy Solutions IT 2023
  * @license     LGPL-3.0-or-later
  */

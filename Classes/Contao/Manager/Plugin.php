@@ -1,10 +1,12 @@
 <?php
 
 /**
- * @package     Messagetoolbox
  * @since       14.11.2019 - 10:30
+ *
  * @author      Patrick Froch <info@easySolutionsIT.de>
+ *
  * @see         http://easySolutionsIT.de
+ *
  * @copyright   e@sy Solutions IT 2019
  * @license     LGPL-3.0-or-later
  */
@@ -23,7 +25,8 @@ use Esit\Messagetoolbox\EsitMessagetoolboxBundle;
 class Plugin implements BundlePluginInterface
 {
     /**
-     * @param  ParserInterface         $parser
+     * @param ParserInterface $parser
+     *
      * @return array|ConfigInterface[]
      */
     public function getBundles(ParserInterface $parser): array

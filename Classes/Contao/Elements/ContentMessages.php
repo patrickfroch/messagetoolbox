@@ -1,10 +1,12 @@
 <?php
 
 /**
- * @package     messagetoolbox
  * @since       14.11.19 - 11:11
+ *
  * @author      Patrick Froch <info@easySolutionsIT.de>
+ *
  * @see         http://easySolutionsIT.de
+ *
  * @copyright   e@sy Solutions IT 2019
  * @license     LGPL-3.0-or-later
  */
@@ -22,6 +24,7 @@ class ContentMessages extends ContentElement
 {
     /**
      * Template
+     *
      * @var string
      */
     protected $strTemplate = 'ce_messages';
