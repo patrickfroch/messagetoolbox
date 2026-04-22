@@ -26,6 +26,7 @@ Die Software wird unter LGPL-v3 veröffentlicht. Details sind in der Datei `LICE
 - php: ~8.1
 - contao/core-bundle: ~4.13|^5.0
 
+
 ## Installation
 
 Die Installation geschieht über den ContaoManager. Einfach nach `esit/messagetoolbox` suchen und installieren.
