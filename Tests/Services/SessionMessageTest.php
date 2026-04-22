@@ -69,7 +69,6 @@ class SessionMessageTest extends EsitTestCase
         $sess       = $this->getMockBuilder(SessionInterface::class)->disableOriginalConstructor()->getMock();
         $stack      = $this->createMock(RequestStack::class);
         $stack->method('getSession')->willReturn($sess);
-        $sess->method('set')->willReturn(null);
         $sess->method('get')->willReturn(\serialize($messages));
         $template   = $this->createMock(FrontendTemplate::class);
         $sm         = new SessionMessage($stack, $template);
