@@ -14,10 +14,6 @@ declare(strict_types=1);
 namespace Esit\Messagetoolbox;
 
 use Contao\TestCase\ContaoTestCase;
-use Doctrine\DBAL\Connection;
-use Doctrine\DBAL\Driver\Statement;
-use Doctrine\DBAL\Query\QueryBuilder;
-use PHPUnit\Framework\MockObject\MockObject;
 
 class EsitTestCase extends ContaoTestCase
 {
@@ -38,19 +34,6 @@ class EsitTestCase extends ContaoTestCase
 
 
     /**
-     * EsitTestCase constructor.
-     * @param null   $name
-     * @param array  $data
-     * @param string $dataName
-     */
-    public function __construct($name = null, array $data = [], $dataName = '')
-    {
-        parent::__construct($name, $data, $dataName);
-        $this->initializeContao();
-    }
-
-
-    /**
      * setup the environment
      */
     protected function setUp(): void
@@ -63,43 +46,6 @@ class EsitTestCase extends ContaoTestCase
      */
     protected function tearDown(): void
     {
-    }
-
-
-    /**
-     * Initialisiert Contao
-     * @param string $tlMode
-     * @param string $tlScript
-     * @throws \Exception
-     */
-    protected function initializeContao($tlMode = 'TEST', $tlScript = 'EsitTestCase'): void
-    {
-        $framework = $this->mockContaoFramework();
-        $framework->method('initialize');
-
-        if (!defined('TL_MODE')) {
-            define('TL_MODE', $tlMode);
-            define('TL_SCRIPT', $tlScript);
-            /*$initializePath = CONTAO_ROOT . "/system/initialize.php";
-
-            if (is_file($initializePath)) {
-                require($initializePath);
-            } else {
-                throw new \Exception(CONTAO_ROOT . "/system/initialize.php not found!");
-            }*/
-        }
-    }
-
-
-    /**
-     * Lädt eien Klasse über den DIC.
-     * @param $class
-     * @return mixed
-     */
-    protected function getClass($class)
-    {
-        $dc = \Contao\System::getContainer();
-        return $dc->get($class);
     }
 
 
@@ -155,167 +101,5 @@ class EsitTestCase extends ContaoTestCase
 
             file_put_contents($strFile, $strContent, FILE_APPEND);
         }
-    }
-
-
-    /**
-     * Gibt einen String auf dem Bildschirm aus.
-     * @param $varValue
-     */
-    public static function dumpValue($varValue): void
-    {
-        echo "\n";
-        var_dump($varValue);
-        echo "\n";
-    }
-
-
-    /**
-     * Erzeugt einen Mock eines Doctrine Query Builders.
-     *
-     * $query  = $this->getQueryBuilderMock();
-     *
-     * $query->expects($this->once())
-     *       ->method('select')
-     *       ->with('*')
-     *       ->willReturn($query);
-     *
-     * OR ==> $this->addMethodeMock($query, 'select', '*');
-     *
-     * $query->expects($this->once())
-     *       ->method('from')
-     *       ->with($table)
-     *       ->willReturn($query);
-     *
-     * OR ==> $this->addMethodeMock($query, 'from', $table);
-     *
-     * $query->expects($this->once())
-     *       ->method('where')
-     *       ->with("pid = $group")
-     *       ->willReturn($query);
-     *
-     * OR ==> $this->addMethodeMock($query, 'where', "pid = $group");
-     *
-     * $connect = $this->getConnectionMock($query);
-     * @param array $return
-     * @return MockObject
-     */
-    protected function getQueryBuilderMock(array $return = []): MockObject
-    {
-        $result = $this->getMockForAbstractClass(Statement::class);
-
-        $result->method('fetch')
-               ->with(\PDO::FETCH_ASSOC)
-               ->willReturn($return);
-
-        $result->method('fetchAll')
-               ->with(\PDO::FETCH_ASSOC)
-               ->willReturn($return);
-
-        $query = $this->getMockBuilder(QueryBuilder::class)
-                      ->disableOriginalConstructor()
-                      ->setMethods(get_class_methods(QueryBuilder::class))
-                      ->getMock();
-
-        $query->method('execute')
-              ->willReturn($result);
-
-        return $query;
-    }
-
-
-    /**
-     * Konfiguriert den Mock einer Methode.
-     *
-     * $query  = $this->getQueryBuilderMock();
-     *
-     * $query->expects($this->once())
-     *       ->method('select')
-     *       ->with('*')
-     *       ->willReturn($query);
-     *
-     * OR ==> $this->addMethodeMock($query, 'select', '*');
-     *
-     * $query->expects($this->once())
-     *       ->method('from')
-     *       ->with($table)
-     *       ->willReturn($query);
-     *
-     * OR ==> $this->addMethodeMock($query, 'from', $table);
-     *
-     * $query->expects($this->once())
-     *       ->method('where')
-     *       ->with("pid = $group")
-     *       ->willReturn($query);
-     *
-     * OR ==> $this->addMethodeMock($query, 'where', "pid = $group");
-     *
-     * $connect = $this->getConnectionMock($query);
-     *
-     * @param MockObject  $query
-     * @param string      $method
-     * @param string|null $with
-     * @param null        $return
-     */
-    public function addMethodeMock(MockObject $query, string $method, string $with = null, $return = null): void
-    {
-        $return = $return ?: $query;
-
-        if (null !== $with) {
-            $query->expects($this->once())
-                  ->method($method)
-                  ->with($with)
-                  ->willReturn($return);
-        } else {
-            $query->expects($this->once())
-                  ->method($method)
-                  ->willReturn($return);
-        }
-    }
-
-
-    /**
-     * Erzeugt ein Mock einer Doctine Dantenbankverbindung.
-     * Erhält den Mock eines QueryBuilders.
-     *
-     * $query  = $this->getQueryBuilderMock();
-     *
-     * $query->expects($this->once())
-     *       ->method('select')
-     *       ->with('*')
-     *       ->willReturn($query);
-     *
-     * OR ==> $this->addMethodeMock($query, 'select', '*');
-     *
-     * $query->expects($this->once())
-     *       ->method('from')
-     *       ->with($table)
-     *       ->willReturn($query);
-     *
-     * OR ==> $this->addMethodeMock($query, 'from', $table);
-     *
-     * $query->expects($this->once())
-     *       ->method('where')
-     *       ->with("pid = $group")
-     *       ->willReturn($query);
-     *
-     * OR ==> $this->addMethodeMock($query, 'where', "pid = $group");
-     *
-     * $connect = $this->getConnectionMock($query);
-     *
-     * @param $query
-     * @return MockObject
-     */
-    protected function getConnectionMock($query = null): MockObject
-    {
-        $connect = $this->getMockBuilder(Connection::class)
-                        ->disableOriginalConstructor()
-                        ->setMethods(['createQueryBuilder'])
-                        ->getMock();
-
-        $connect->method('createQueryBuilder')
-                ->willReturn($query);
-
-        return $connect;
     }
 }

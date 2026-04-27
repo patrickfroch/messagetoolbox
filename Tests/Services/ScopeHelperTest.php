@@ -16,10 +16,12 @@ namespace Esit\Messagetoolbox\Tests\Services;
 
 use Contao\CoreBundle\Routing\ScopeMatcher;
 use Esit\Messagetoolbox\Classes\Services\ScopeHelper;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 
+#[AllowMockObjectsWithoutExpectations]
 class ScopeHelperTest extends TestCase
 {
 

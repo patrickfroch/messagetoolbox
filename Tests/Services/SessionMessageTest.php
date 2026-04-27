@@ -18,9 +18,11 @@ namespace Esit\Messagetoolbox\Tests\Services;
 use Contao\FrontendTemplate;
 use Esit\Messagetoolbox\Classes\Services\SessionMessage;
 use Esit\Messagetoolbox\EsitTestCase;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Session\SessionInterface;
 
+#[AllowMockObjectsWithoutExpectations]
 class SessionMessageTest extends EsitTestCase
 {
 
@@ -59,13 +61,9 @@ class SessionMessageTest extends EsitTestCase
     }
 
 
-    /**
-     * @dataProvider getMessages_dataProvider
-     *
-     * @param array $messages
-     */
-    public function testGetMessages(array $messages): void
+    public function testGetMessagesIfNoMessages(): void
     {
+        $messages   = [];
         $sess       = $this->getMockBuilder(SessionInterface::class)->disableOriginalConstructor()->getMock();
         $stack      = $this->createMock(RequestStack::class);
         $stack->method('getSession')->willReturn($sess);
@@ -73,11 +71,35 @@ class SessionMessageTest extends EsitTestCase
         $template   = $this->createMock(FrontendTemplate::class);
         $sm         = new SessionMessage($stack, $template);
 
-        if (\count($messages)) {
-            $this->assertEquals($messages, $sm->getMessages());
-        } else {
-            $this->assertEquals([], $sm->getMessages());
-        }
+        $this->assertEquals($messages, $sm->getMessages());
+    }
+
+
+    public function testGetMessagesIfOneMessages(): void
+    {
+        $messages   = ['Test'];
+        $sess       = $this->getMockBuilder(SessionInterface::class)->disableOriginalConstructor()->getMock();
+        $stack      = $this->createMock(RequestStack::class);
+        $stack->method('getSession')->willReturn($sess);
+        $sess->method('get')->willReturn(\serialize($messages));
+        $template   = $this->createMock(FrontendTemplate::class);
+        $sm         = new SessionMessage($stack, $template);
+
+        $this->assertEquals($messages, $sm->getMessages());
+    }
+
+
+    public function testGetMessagesIfTwoMessages(): void
+    {
+        $messages   = ['Test', 'Noch einer'];
+        $sess       = $this->getMockBuilder(SessionInterface::class)->disableOriginalConstructor()->getMock();
+        $stack      = $this->createMock(RequestStack::class);
+        $stack->method('getSession')->willReturn($sess);
+        $sess->method('get')->willReturn(\serialize($messages));
+        $template   = $this->createMock(FrontendTemplate::class);
+        $sm         = new SessionMessage($stack, $template);
+
+        $this->assertEquals($messages, $sm->getMessages());
     }
 
 
