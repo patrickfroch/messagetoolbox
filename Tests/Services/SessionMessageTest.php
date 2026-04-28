@@ -16,14 +16,14 @@ declare(strict_types=1);
 namespace Esit\Messagetoolbox\Tests\Services;
 
 use Contao\FrontendTemplate;
+use Contao\TestCase\ContaoTestCase;
 use Esit\Messagetoolbox\Classes\Services\SessionMessage;
-use Esit\Messagetoolbox\EsitTestCase;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Session\SessionInterface;
 
 #[AllowMockObjectsWithoutExpectations]
-class SessionMessageTest extends EsitTestCase
+class SessionMessageTest extends ContaoTestCase
 {
 
 
@@ -100,15 +100,6 @@ class SessionMessageTest extends EsitTestCase
         $sm         = new SessionMessage($stack, $template);
 
         $this->assertEquals($messages, $sm->getMessages());
-    }
-
-
-    /**
-     * @return array
-     */
-    public function getMessages_dataProvider(): array
-    {
-        return $this->uniDataProvider(__METHOD__);
     }
 
 
